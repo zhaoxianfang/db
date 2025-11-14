@@ -1,0 +1,49 @@
+{
+  "name": "zxf/db",
+  "description": "数据库操作",
+  "type": "library",
+  "keywords": ["db", "database", "tools", "zxf" ,"laravel"],
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "zxf",
+      "email": "zxf@example.com",
+      "homepage": "https://yoc.cn"
+    }
+  ],
+  "require": {
+    "php": "^8.1"
+  },
+  "require-dev": {
+  },
+  "autoload": {
+    "psr-4": {
+      "zxf\\Db\\": "src/Db/"
+    },
+    "files": [
+      "src/helpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "zxf\\Db\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "zxf\\Db\\Providers\\DbServiceProvider"
+      ]
+    }
+  },
+  "config": {
+    "sort-packages": true,
+    "optimize-autoloader": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "scripts": {
+    "post-autoload-dump": [
+    ]
+  }
+}
