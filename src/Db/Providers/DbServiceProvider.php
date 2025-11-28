@@ -18,6 +18,9 @@ class DbServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // 发布 配置文件
+        $this->registerNamespaces();
+
         // 把 zxf/db 添加到 about 命令中
         AboutCommand::add('Extend', [
             'zxf/db' => fn () => InstalledVersions::getPrettyVersion('zxf/db'),
@@ -30,6 +33,19 @@ class DbServiceProvider extends ServiceProvider
     public function register(): void
     {
         // 注册路由服务提供者
+    }
+
+
+    /**
+     * Register package's namespaces.
+     */
+    protected function registerNamespaces()
+    {
+        // 把config 文件夹类的配置文件 发布到 config 文件夹下
+        $this->publishes([
+            __DIR__.'/../../../config/' => config_path(''),
+        ], 'config');
+
     }
 
     /**
